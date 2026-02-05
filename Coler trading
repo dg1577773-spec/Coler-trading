@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Color Prediction Game</title>
+<style>
+body{
+  text-align:center;
+  font-family:Arial;
+  background:#111;
+  color:white;
+}
+
+button{
+  font-size:20px;
+  padding:15px;
+  margin:10px;
+  border:none;
+  color:white;
+  border-radius:10px;
+}
+
+#red{background:red;}
+#green{background:green;}
+#blue{background:blue;}
+
+#result{
+  font-size:22px;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🎨 Color Prediction Game</h2>
+
+<p>⏱️ Time: <span id="time">20</span> sec</p>
+<p>⭐ Score: <span id="score">0</span></p>
+
+<button id="red" onclick="play('red')">RED</button>
+<button id="green" onclick="play('green')">GREEN</button>
+<button id="blue" onclick="play('blue')">BLUE</button>
+
+<div id="result"></div>
+
+<br><br>
+<button onclick="restart()">🔁 Restart</button>
+
+<!-- Sounds -->
+<audio id="winSound">
+  <source src="https://www.soundjay.com/button/sounds/button-09.mp3">
+</audio>
+
+<audio id="loseSound">
+  <source src="https://www.soundjay.com/button/sounds/button-10.mp3">
+</audio>
+
+<script>
+let colors = ["red","green","blue"];
+let score = 0;
+let time = 20;
+
+let winSound = document.getElementById("winSound");
+let loseSound = document.getElementById("loseSound");
+
+function play(user){
+  let random = colors[Math.floor(Math.random()*3)];
+
+  if(user === random){
+    score++;
+    winSound.play();
+    document.getElementById("result").innerHTML =
+    "✅ You Win! Color was " + random.toUpperCase();
+  }else{
+    loseSound.play();
+    document.getElementById("result").innerHTML =
+    "❌ You Lose! Color was " + random.toUpperCase();
+  }
+
+  document.getElementById("score").innerHTML = score;
+}
+
+// timer
+let timer = setInterval(()=>{
+  time--;
+  document.getElementById("time").innerHTML = time;
+  if(time==0){
+    clearInterval(timer);
+    alert("Game Over! Final Score: " + score);
+  }
+},1000);
+
+function restart(){
+  location.reload();
+}
+</script>
+
+</body>
+</html>
